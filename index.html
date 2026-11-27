@@ -1,21 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusTV Mission Board</title>
-  <!-- Google Font: Inter -->
+<!-- ... existing code ... -->
+  <!-- Google Font: Inter & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           },
         },
       },
@@ -27,14 +24,10 @@
       color: #0F172A;
       -webkit-font-smoothing: antialiased;
     }
-    .backdrop-blur-overlay {
-      background-color: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(2px);
-    }
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(6px);
       }
       to {
         opacity: 1;
@@ -42,23 +35,21 @@
       }
     }
     .animate-fade-up {
-      animation: fadeSlideUp 0.2s ease-out forwards;
+      animation: fadeSlideUp 0.18s ease-out forwards;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
 
   <!-- =======================================================================
-       TOP NAVIGATION HEADER
+       TOP NAVIGATION HEADER (Minimal Student Mission Board)
        ======================================================================= -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
       <!-- Brand Identity & Live Connection Pill -->
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-          </svg>
+          <i data-lucide="video" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
@@ -70,40 +61,26 @@
               class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/80"
             >
               <span id="status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-              <span id="status-text">Demo Mode</span>
+              <span id="status-text">Demo Data</span>
             </span>
           </div>
-          <p id="header-subtitle" class="text-xs text-slate-500 mt-0.5 truncate">
-            Crew Dispatch &amp; Shooting Schedule
+          <p class="text-xs text-slate-500 mt-0.5 truncate">
+            Student Crew Dispatch &amp; Shooting Schedule
           </p>
         </div>
       </div>
 
-      <!-- Right Header Actions: Refresh & Teacher Mode -->
-      <div class="flex items-center gap-2 self-start sm:self-auto">
+      <!-- Manual Refresh Action -->
+      <div class="flex items-center shrink-0">
         <button
           type="button"
           id="btn-refresh"
           onclick="loadBoardData(true)"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 active:bg-slate-200/70 border border-slate-200 transition-colors cursor-pointer"
-          title="Reload schedule"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 active:bg-slate-200/70 border border-slate-200 transition-colors cursor-pointer"
+          title="Reload schedule from Google Sheet"
         >
-          <svg id="icon-refresh" class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
+          <i id="icon-refresh" data-lucide="refresh-cw" class="w-4 h-4 text-slate-500"></i>
           <span>Refresh</span>
-        </button>
-
-        <button
-          type="button"
-          id="btn-teacher-mode"
-          onclick="handleTeacherHeaderClick()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 transition-colors cursor-pointer"
-        >
-          <svg id="icon-teacher-state" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-          <span id="label-teacher-state">Teacher Mode</span>
         </button>
       </div>
     </div>
@@ -115,67 +92,7 @@
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
 
     <!-- =====================================================================
-         TEACHER CONTROL BAR (Visible only when Passcode Unlocked)
-         ===================================================================== -->
-    <section
-      id="teacher-control-bar"
-      class="hidden bg-gradient-to-r from-indigo-50/90 via-white to-emerald-50/70 border border-indigo-200/90 rounded-2xl p-4 sm:p-5 shadow-sm animate-fade-up"
-    >
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
-        <div class="space-y-0.5">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-              Teacher Active
-            </span>
-            <span class="text-xs font-medium text-slate-500">Mobile &amp; Spreadsheet Dispatch</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600">
-            Quick-add or edit missions below, or open Google Sheets for bulk row entry.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onclick="openMissionDrawer(null)"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 shadow-sm transition-colors cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            <span>Quick Add Mission</span>
-          </button>
-
-          <a
-            id="link-open-sheet"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hidden inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors"
-          >
-            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            <span>Open Google Sheet ↗</span>
-          </a>
-
-          <button
-            type="button"
-            onclick="lockTeacherMode()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
-          >
-            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-            <span>Lock</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         STUDENT VIEW FILTER BAR
+         STUDENT VIEW FILTER BAR & MINI CALENDAR POPOVER
          ===================================================================== -->
     <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
@@ -193,19 +110,18 @@
               <!-- Populated dynamically -->
             </select>
             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
             </div>
           </div>
         </div>
 
-        <!-- Filter by Date & Quick Pills -->
+        <!-- Filter by Date Quick Pills + Mini Calendar Popup Trigger -->
         <div class="md:col-span-7">
-          <label for="filter-date" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
             Filter by Date
-          </label>
+          </span>
           <div class="flex flex-wrap items-center gap-2">
+            <!-- Quick Scope Pills -->
             <div class="inline-flex p-1 bg-slate-100 border border-slate-200/70 rounded-xl">
               <button
                 type="button"
@@ -233,22 +149,101 @@
               </button>
             </div>
 
-            <input
-              type="date"
-              id="filter-date"
-              onchange="handleSpecificDateChange(this.value)"
-              class="bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 transition-colors outline-none"
-            />
+            <!-- Compact Calendar Popup Button & Popover Container -->
+            <div class="relative" id="calendar-popover-anchor">
+              <button
+                type="button"
+                id="btn-open-calendar"
+                onclick="toggleCalendarPopup(event)"
+                aria-expanded="false"
+                aria-haspopup="dialog"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer"
+              >
+                <i data-lucide="calendar" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+                <span id="label-calendar-btn">Calendar</span>
+              </button>
 
+              <!-- Lightweight Popup Mini-Calendar (280px–310px wide) -->
+              <div
+                id="mini-calendar-popover"
+                role="dialog"
+                aria-label="Mission Calendar"
+                class="hidden absolute left-0 sm:left-auto sm:right-0 mt-2 w-[292px] sm:w-[304px] bg-white border border-slate-200 rounded-2xl shadow-xl p-3.5 z-40 animate-fade-up"
+              >
+                <!-- Month Header & Prev/Next Controls -->
+                <div class="flex items-center justify-between mb-2.5">
+                  <button
+                    type="button"
+                    onclick="changeCalendarMonth(-1)"
+                    class="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+                    aria-label="Previous month"
+                  >
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                  </button>
+                  <span id="cal-month-year-label" class="text-xs sm:text-sm font-bold text-slate-900 tracking-tight">
+                    Month Year
+                  </span>
+                  <button
+                    type="button"
+                    onclick="changeCalendarMonth(1)"
+                    class="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+                    aria-label="Next month"
+                  >
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <!-- Weekday Column Headers -->
+                <div class="grid grid-cols-7 text-center mb-1">
+                  <span class="text-[10px] font-bold uppercase text-slate-400 py-1">Su</span>
+                  <span class="text-[10px] font-bold uppercase text-slate-400 py-1">Mo</span>
+                  <span class="text-[10px] font-bold uppercase text-slate-400 py-1">Tu</span>
+                  <span class="text-[10px] font-bold uppercase text-slate-400 py-1">We</span>
+                  <span class="text-[10px] font-bold uppercase text-slate-400 py-1">Th</span>
+                  <span class="text-[10px] font-bold uppercase text-slate-400 py-1">Fr</span>
+                  <span class="text-[10px] font-bold uppercase text-slate-400 py-1">Sa</span>
+                </div>
+
+                <!-- 7-Column Date Grid -->
+                <div id="mini-calendar-grid" class="grid grid-cols-7 gap-1">
+                  <!-- Populated dynamically -->
+                </div>
+
+                <!-- Legend & Clear Date Footer -->
+                <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px]">
+                  <div class="flex items-center gap-1.5 text-slate-500 min-w-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 shrink-0"></span>
+                    <span id="cal-legend-text" class="truncate">Photo/Video Mission</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onclick="jumpCalendarToToday()"
+                      class="font-semibold text-slate-600 hover:text-indigo-600 transition-colors cursor-pointer"
+                    >
+                      Today
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-cal-clear-date"
+                      onclick="clearCalendarDateFilter()"
+                      class="hidden font-semibold text-rose-600 hover:text-rose-700 transition-colors cursor-pointer"
+                    >
+                      Clear Date
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reset All Filters Button -->
             <button
               type="button"
               id="btn-reset-filters"
               onclick="resetAllFilters()"
               class="hidden inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/80 transition-colors ml-auto sm:ml-0 cursor-pointer"
             >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
               <span>Reset</span>
             </button>
           </div>
@@ -279,285 +274,6 @@
     <p id="footer-sync-timestamp">Ready</p>
   </footer>
 
-  <!-- =======================================================================
-       PASSCODE UNLOCK MODAL
-       ======================================================================= -->
-  <div
-    id="passcode-modal"
-    class="hidden fixed inset-0 z-50 backdrop-blur-overlay flex items-end sm:items-center justify-center p-0 sm:p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="passcode-modal-title"
-  >
-    <div class="bg-white border border-slate-200 rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-md p-6 animate-fade-up">
-      <div class="flex items-start justify-between gap-3 mb-4">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-          </div>
-          <div>
-            <h2 id="passcode-modal-title" class="text-base sm:text-lg font-bold text-slate-900">Unlock Teacher Mode</h2>
-            <p id="passcode-modal-subtitle" class="text-xs text-slate-500">Enter your Teacher Passcode to add or edit missions</p>
-          </div>
-        </div>
-        <button
-          type="button"
-          onclick="closePasscodeModal()"
-          class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
-          aria-label="Close passcode dialog"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <form onsubmit="submitPasscodeForm(event)" class="space-y-4">
-        <div>
-          <label for="input-teacher-passcode" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-            Teacher Passcode
-          </label>
-          <input
-            type="password"
-            id="input-teacher-passcode"
-            required
-            autocomplete="current-password"
-            placeholder="Enter passcode"
-            class="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-3.5 py-3 text-sm text-slate-900 outline-none transition-colors"
-          />
-          <p id="passcode-demo-hint" class="hidden mt-1.5 text-[11px] text-amber-700">
-            Demo Mode passcode: <code class="bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded font-semibold">CampusTV2026</code>
-          </p>
-        </div>
-
-        <label class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            id="checkbox-remember-passcode"
-            checked
-            class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
-          />
-          <span>Keep unlocked on this device</span>
-        </label>
-
-        <div id="passcode-error-msg" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-medium text-rose-700"></div>
-
-        <div class="flex items-center justify-end gap-2.5 pt-2">
-          <button
-            type="button"
-            onclick="closePasscodeModal()"
-            class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-colors cursor-pointer"
-          >
-            <span>Unlock</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- =======================================================================
-       QUICK ADD / EDIT MISSION SLIDE-OVER DRAWER (Mobile-Optimized)
-       ======================================================================= -->
-  <div
-    id="mission-drawer-wrapper"
-    class="hidden fixed inset-0 z-50 overflow-hidden"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="drawer-title"
-  >
-    <!-- Backdrop -->
-    <div
-      id="mission-drawer-backdrop"
-      onclick="closeMissionDrawer()"
-      class="fixed inset-0 backdrop-blur-overlay transition-opacity duration-200 opacity-0"
-    ></div>
-
-    <!-- Slide-Over Panel -->
-    <div class="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
-      <div
-        id="mission-drawer-panel"
-        class="w-screen max-w-lg bg-white shadow-2xl border-l border-slate-200 flex flex-col transform translate-x-full transition-transform duration-200 ease-out"
-      >
-        <!-- Drawer Header -->
-        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white">
-          <div>
-            <h2 id="drawer-title" class="text-base sm:text-lg font-bold text-slate-900">Quick Add Mission</h2>
-            <p class="text-xs text-slate-500">Assign crew &amp; sync directly to your schedule</p>
-          </div>
-          <button
-            type="button"
-            onclick="closeMissionDrawer()"
-            class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
-            aria-label="Close drawer"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        <!-- Drawer Scrollable Form Body -->
-        <form id="mission-drawer-form" onsubmit="handleSaveMissionForm(event)" class="flex-1 overflow-y-auto p-5 space-y-5">
-          <input type="hidden" id="drawer-mission-id" value="" />
-
-          <!-- 16-Emoji Icon Picker Grid -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-              Mission Icon
-            </label>
-            <div id="drawer-emoji-grid" class="grid grid-cols-8 gap-1.5 sm:gap-2">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-
-          <!-- Event Title -->
-          <div>
-            <label for="drawer-event-title" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-              Event Title <span class="text-rose-500">*</span>
-            </label>
-            <input
-              type="text"
-              id="drawer-event-title"
-              required
-              placeholder="e.g. Inter-House Basketball Semi-Final"
-              class="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 outline-none"
-            />
-          </div>
-
-          <!-- Date & Session Count Stepper -->
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
-            <div class="sm:col-span-7">
-              <label for="drawer-event-date" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                Date <span class="text-rose-500">*</span>
-              </label>
-              <input
-                type="date"
-                id="drawer-event-date"
-                required
-                class="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none"
-              />
-            </div>
-
-            <div class="sm:col-span-5">
-              <label for="drawer-event-count" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                Count
-              </label>
-              <div class="flex items-center gap-2">
-                <button
-                  type="button"
-                  onclick="adjustDrawerCount(-1)"
-                  class="w-11 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 font-bold text-lg flex items-center justify-center transition-colors cursor-pointer"
-                  aria-label="Decrease count"
-                >
-                  −
-                </button>
-                <input
-                  type="number"
-                  id="drawer-event-count"
-                  min="1"
-                  max="20"
-                  value="1"
-                  required
-                  class="flex-1 text-center bg-slate-50 focus:bg-white border border-slate-200 focus:border-indigo-500 rounded-xl py-2 text-sm font-bold text-slate-900 outline-none"
-                />
-                <button
-                  type="button"
-                  onclick="adjustDrawerCount(1)"
-                  class="w-11 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 font-bold text-lg flex items-center justify-center transition-colors cursor-pointer"
-                  aria-label="Increase count"
-                >
-                  +
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Remarks / Notes -->
-          <div>
-            <label for="drawer-event-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-              Remarks / Notes
-            </label>
-            <textarea
-              id="drawer-event-notes"
-              rows="2"
-              placeholder="e.g. School Hall · 15:45 · Bring 70-200mm lens & wireless mic"
-              class="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none"
-            ></textarea>
-          </div>
-
-          <!-- Crew Assignment with Quick Search & Tap-to-Toggle Pills -->
-          <div class="space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label for="drawer-crew-search" class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Crew Assignment (<span id="drawer-crew-selected-count" class="text-indigo-600">0 selected</span>)
-              </label>
-              <span id="drawer-sheet-rows-hint" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
-                0 rows in Sheet
-              </span>
-            </div>
-
-            <div class="relative">
-              <input
-                type="text"
-                id="drawer-crew-search"
-                oninput="renderDrawerCrewPills()"
-                placeholder="Search by class (4A), student ID (s2024001), or name..."
-                class="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-indigo-500 rounded-xl pl-9 pr-3.5 py-2 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 outline-none"
-              />
-              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </div>
-
-            <div
-              id="drawer-crew-pills"
-              class="flex flex-wrap gap-2 max-h-56 overflow-y-auto p-3 bg-slate-50 border border-slate-200/80 rounded-2xl"
-            >
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-        </form>
-
-        <!-- Drawer Sticky Footer -->
-        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5 shrink-0">
-          <button
-            type="button"
-            onclick="closeMissionDrawer()"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-200/70 transition-colors cursor-pointer"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            form="mission-drawer-form"
-            id="btn-drawer-save"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 shadow-sm transition-colors cursor-pointer"
-          >
-            <svg id="icon-save-spinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-            </svg>
-            <svg id="icon-save-check" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-            <span id="label-drawer-save">Save &amp; Sync</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification Stack -->
   <div id="toast-stack" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2 max-w-sm"></div>
 
@@ -566,25 +282,13 @@
        ======================================================================= -->
   <script>
     // =========================================================================
-    // GOOGLE SHEETS CONFIGURATION (Edit these two lines before hosting on GitHub)
+    // GOOGLE SHEETS CONFIGURATION (Paste your Apps Script Web App URL below)
     // =========================================================================
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby4xD1hyvFPnLGMyNdjXauBF0OKZvBZ8FnrJ1rgPOeGymauW39lGz3-KGS8_9LGza1M/exec";
-    const GOOGLE_SHEET_URL  = "https://docs.google.com/spreadsheets/d/1PlJaCMj1Jw5RTyjrsUGOuJy0Xtx4wf8lJDLs07_gOwM/edit?usp=drive_link";
 
     // =========================================================================
-    // CONSTANTS & SAMPLE DEMO DATA (Used when GOOGLE_SCRIPT_URL is empty)
+    // SAMPLE DEMO DATA (Used automatically when GOOGLE_SCRIPT_URL is placeholder)
     // =========================================================================
-    const DEMO_PASSCODE = "CampusTV2026";
-    const STORAGE_KEY_PASSCODE = "campustv_teacher_passcode_v2";
-    const STORAGE_KEY_DEMO_MISSIONS = "campustv_demo_missions_v2";
-
-    const CURATED_EMOJIS = [
-      "🎬", "📸", "🎥", "🎤",
-      "🏆", "🎓", "🎶", "🏀",
-      "🎭", "📣", "📰", "🔬",
-      "🎨", "🎉", "🏫", "✨",
-    ];
-
     function getLocalDateOffset(daysOffset = 0) {
       const d = new Date();
       d.setDate(d.getDate() + daysOffset);
@@ -623,7 +327,7 @@
           title: "Inter-House Basketball Semi-Final",
           crew: ["Chan Ho Yin 陳浩然", "Lee Pak Hei 李柏希", "Yip Tsz Fung 葉子鋒"],
           count: 1,
-          notes: "School Hall · 15:45–17:15 · Courtside gimbal highlight video + 70-200mm action photos",
+          notes: "School Hall · Courtside gimbal highlight video + 70-200mm action photos",
           icon: "🏀",
           status: "Upcoming",
         },
@@ -633,7 +337,7 @@
           title: "STEM Robotics Club Lunchtime Demo",
           crew: ["Wong Tsz Ching 黃梓晴", "Lam Hiu Tung 林曉彤"],
           count: 1,
-          notes: "Innovation Lab Rm 402 · 12:50–13:30 · 90-sec CampusTV News recap & student interviews",
+          notes: "Innovation Lab Rm 402 · 90-sec CampusTV News recap & student interviews",
           icon: "🔬",
           status: "Upcoming",
         },
@@ -643,7 +347,7 @@
           title: "Student Council Inauguration Assembly",
           crew: ["Chan Ho Yin 陳浩然", "Cheung Lok Man 張樂文", "Ho Chun Kit 何俊傑", "Tang Wing Lam 鄧詠琳"],
           count: 1,
-          notes: "Main Auditorium · 08:15–09:30 · Balcony tripod wide recording + stage badge-pinning stills",
+          notes: "Main Auditorium · Balcony tripod wide recording + stage badge-pinning stills",
           icon: "🎓",
           status: "Upcoming",
         },
@@ -653,8 +357,8 @@
           title: "Annual Music Concert Dress Rehearsal",
           crew: ["Lau Wing Sze 劉詠詩", "Yeung Sum Yi 楊心怡", "Tam Yat Long 譚逸朗", "Fung Cheuk Yin 馮卓賢"],
           count: 2,
-          notes: "School Hall · 14:00–17:30 (2 sessions) · Bring f/2.8 prime lenses & wireless mic for conductor",
-          icon: "🎶",
+          notes: "School Hall (2 sessions) · Bring f/2.8 prime lenses & wireless mic for conductor",
+          icon: "🎵",
           status: "Upcoming",
         },
         {
@@ -673,13 +377,9 @@
     // =========================================================================
     // APPLICATION STATE
     // =========================================================================
+    const nowDate = new Date();
     const state = {
-      isLiveMode: Boolean(GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim()),
-      detectedSheetUrl: (GOOGLE_SHEET_URL || "").trim(),
-      isTeacherUnlocked: false,
-      teacherPasscode: "",
-      pendingSaveRetry: false,
-      confirmDeleteId: null,
+      isLiveMode: (GOOGLE_SCRIPT_URL || "").trim().startsWith("https://"),
       students: [],
       missions: [],
       filters: {
@@ -687,15 +387,22 @@
         dateMode: "ALL", // 'ALL' | 'TODAY' | 'UPCOMING' | 'SPECIFIC'
         specificDate: "",
       },
-      drawer: {
-        selectedIcon: "🎬",
-        selectedCrewNames: [],
+      calendar: {
+        isOpen: false,
+        viewYear: nowDate.getFullYear(),
+        viewMonth: nowDate.getMonth(), // 0-indexed (0 = Jan)
       },
     };
 
     // =========================================================================
     // UTILITIES
     // =========================================================================
+    function refreshLucideIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
     function escapeHTML(str) {
       if (str === null || str === undefined) return "";
       return String(str)
@@ -716,6 +423,14 @@
       const month = dt.toLocaleDateString("en-GB", { month: "short" });
       const year = dt.getFullYear();
       return `${weekday}, ${day} ${month} ${year}`;
+    }
+
+    function formatCompactDateBadge(isoDate) {
+      if (!isoDate) return "Calendar";
+      const parts = String(isoDate).split("-").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return isoDate;
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      return dt.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
     }
 
     function showToast(message, variant = "success") {
@@ -739,7 +454,7 @@
         el.style.transform = "translateY(6px)";
         el.style.transition = "all 0.2s ease";
         setTimeout(() => el.remove(), 220);
-      }, 3000);
+      }, 2800);
     }
 
     function getStudentByName(name) {
@@ -751,12 +466,11 @@
         const aCompleted = a.date < TODAY_ISO || a.status === "Completed";
         const bCompleted = b.date < TODAY_ISO || b.status === "Completed";
         if (aCompleted !== bCompleted) return aCompleted ? 1 : -1;
-        if (!aCompleted) {
-          const cmp = (a.date || "").localeCompare(b.date || "");
-          return cmp !== 0 ? cmp : (a.title || "").localeCompare(b.title || "");
-        }
-        const cmp = (b.date || "").localeCompare(a.date || "");
-        return cmp !== 0 ? cmp : (a.title || "").localeCompare(b.title || "");
+
+        const dateCmp = (a.date || "").localeCompare(b.date || "");
+        if (dateCmp !== 0) return dateCmp;
+
+        return (a.title || "").localeCompare(b.title || "");
       });
     }
 
@@ -773,39 +487,11 @@
     }
 
     // =========================================================================
-    // DATA LOADING & GOOGLE APPS SCRIPT SYNC
+    // DATA LOADING FROM GOOGLE SHEETS APPS SCRIPT
     // =========================================================================
-    function restoreSavedPasscodeSession() {
-      try {
-        const remembered = localStorage.getItem(STORAGE_KEY_PASSCODE);
-        const sessionVal = sessionStorage.getItem(STORAGE_KEY_PASSCODE);
-        const code = remembered || sessionVal;
-        if (code) {
-          state.isTeacherUnlocked = true;
-          state.teacherPasscode = code;
-        }
-      } catch (_) {}
-    }
-
     function loadDemoData() {
       state.students = DEMO_STUDENTS.map((s) => ({ ...s }));
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY_DEMO_MISSIONS);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            state.missions = parsed;
-            return;
-          }
-        }
-      } catch (_) {}
       state.missions = buildDefaultDemoMissions();
-    }
-
-    function saveDemoMissionsLocally() {
-      try {
-        localStorage.setItem(STORAGE_KEY_DEMO_MISSIONS, JSON.stringify(state.missions));
-      } catch (_) {}
     }
 
     async function loadBoardData(notify = false) {
@@ -814,7 +500,7 @@
 
       const scriptUrl = (GOOGLE_SCRIPT_URL || "").trim();
 
-      if (!scriptUrl) {
+      if (!scriptUrl.startsWith("https://")) {
         state.isLiveMode = false;
         loadDemoData();
         refreshIcon.classList.remove("animate-spin");
@@ -822,7 +508,8 @@
         updateFooterTimestamp();
         renderStudentDropdown();
         renderMissionCards();
-        if (notify) showToast("Refreshed Demo Mode schedule");
+        if (state.calendar.isOpen) renderMiniCalendar();
+        if (notify) showToast("Refreshed Demo Data");
         return;
       }
 
@@ -833,10 +520,6 @@
 
         if (!data || data.ok === false) {
           throw new Error(data && data.error ? data.error : "Invalid response from Apps Script");
-        }
-
-        if (data.sheetUrl && !state.detectedSheetUrl) {
-          state.detectedSheetUrl = String(data.sheetUrl).trim();
         }
 
         if (Array.isArray(data.students)) {
@@ -867,10 +550,10 @@
 
         state.isLiveMode = true;
         updateHeaderStatusPill("live");
-        syncTeacherUIState();
         updateFooterTimestamp();
         renderStudentDropdown();
         renderMissionCards();
+        if (state.calendar.isOpen) renderMiniCalendar();
         if (notify) showToast("Synced with Google Sheet");
       } catch (err) {
         console.error("Failed to fetch Google Sheet data:", err);
@@ -902,7 +585,7 @@
       } else {
         pill.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/80";
         dot.className = "w-1.5 h-1.5 rounded-full bg-amber-500";
-        text.textContent = "Demo Mode";
+        text.textContent = "Demo Data";
       }
     }
 
@@ -915,48 +598,8 @@
         : `Demo Preview · ${timeStr}`;
     }
 
-    /**
-     * Persists current missions to Google Apps Script via CORS-safe POST
-     * (No custom Content-Type header so browsers avoid OPTIONS preflight).
-     */
-    async function persistMissionsToBackend() {
-      const scriptUrl = (GOOGLE_SCRIPT_URL || "").trim();
-      const orderedMissions = getSortedMissions();
-
-      if (!scriptUrl) {
-        saveDemoMissionsLocally();
-        updateFooterTimestamp();
-        showToast("Saved in Demo Mode");
-        return { ok: true };
-      }
-
-      try {
-        // IMPORTANT: Omit Content-Type header so browser sends text/plain without CORS preflight
-        const response = await fetch(scriptUrl, {
-          method: "POST",
-          body: JSON.stringify({
-            passcode: state.teacherPasscode,
-            missions: orderedMissions,
-          }),
-        });
-
-        const result = await response.json();
-        if (!result || !result.ok) {
-          const errorMsg = (result && result.error) || "Incorrect Teacher Passcode";
-          return { ok: false, error: errorMsg };
-        }
-
-        updateFooterTimestamp();
-        showToast("Synced to Google Sheet");
-        return { ok: true };
-      } catch (err) {
-        console.error("POST sync error:", err);
-        return { ok: false, error: "Network error while syncing to Google Sheet" };
-      }
-    }
-
     // =========================================================================
-    // STUDENT VIEW & FILTERING
+    // STUDENT FILTER & QUICK DATE CONTROLS
     // =========================================================================
     function renderStudentDropdown() {
       const select = document.getElementById("filter-student");
@@ -989,36 +632,23 @@
 
     function handleStudentFilterChange(studentName) {
       state.filters.studentName = studentName;
+      if (state.calendar.isOpen) renderMiniCalendar();
       renderMissionCards();
     }
 
     function setQuickDateMode(mode) {
       state.filters.dateMode = mode;
-      const dateInput = document.getElementById("filter-date");
       if (mode === "TODAY") {
         state.filters.specificDate = TODAY_ISO;
-        dateInput.value = TODAY_ISO;
       } else {
         state.filters.specificDate = "";
-        dateInput.value = "";
       }
-      updateQuickDatePills();
+      updateDateFilterControlsUI();
+      if (state.calendar.isOpen) renderMiniCalendar();
       renderMissionCards();
     }
 
-    function handleSpecificDateChange(val) {
-      if (val) {
-        state.filters.dateMode = "SPECIFIC";
-        state.filters.specificDate = val;
-      } else {
-        state.filters.dateMode = "ALL";
-        state.filters.specificDate = "";
-      }
-      updateQuickDatePills();
-      renderMissionCards();
-    }
-
-    function updateQuickDatePills() {
+    function updateDateFilterControlsUI() {
       const map = [
         { id: "pill-date-all", mode: "ALL" },
         { id: "pill-date-today", mode: "TODAY" },
@@ -1032,6 +662,23 @@
           btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer";
         }
       });
+
+      // Update Calendar Trigger Button state
+      const calBtn = document.getElementById("btn-open-calendar");
+      const calLabel = document.getElementById("label-calendar-btn");
+      const clearDateBtn = document.getElementById("btn-cal-clear-date");
+
+      if (state.filters.dateMode === "SPECIFIC" && state.filters.specificDate) {
+        calBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white border border-indigo-600 shadow-2xs transition-colors cursor-pointer";
+        calBtn.querySelector("svg, i")?.classList.remove("text-indigo-600");
+        calLabel.textContent = formatCompactDateBadge(state.filters.specificDate);
+        if (clearDateBtn) clearDateBtn.classList.remove("hidden");
+      } else {
+        calBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer";
+        calLabel.textContent = "Calendar";
+        if (clearDateBtn) clearDateBtn.classList.add("hidden");
+      }
+      refreshLucideIcons();
     }
 
     function resetAllFilters() {
@@ -1039,11 +686,216 @@
       state.filters.dateMode = "ALL";
       state.filters.specificDate = "";
       document.getElementById("filter-student").value = "ALL";
-      document.getElementById("filter-date").value = "";
-      updateQuickDatePills();
+      updateDateFilterControlsUI();
+      if (state.calendar.isOpen) renderMiniCalendar();
       renderMissionCards();
     }
 
+    // =========================================================================
+    // MINI CALENDAR POPUP WITH MISSION DOTS
+    // =========================================================================
+    function toggleCalendarPopup(event) {
+      if (event) event.stopPropagation();
+      if (state.calendar.isOpen) {
+        closeCalendarPopup();
+      } else {
+        openCalendarPopup();
+      }
+    }
+
+    function openCalendarPopup() {
+      const popover = document.getElementById("mini-calendar-popover");
+      const triggerBtn = document.getElementById("btn-open-calendar");
+
+      // Focus the calendar view on the active selected date if one is chosen
+      const anchorIso =
+        state.filters.dateMode === "SPECIFIC" && state.filters.specificDate
+          ? state.filters.specificDate
+          : TODAY_ISO;
+      const parts = anchorIso.split("-").map(Number);
+      if (parts.length === 3 && !parts.some(isNaN)) {
+        state.calendar.viewYear = parts[0];
+        state.calendar.viewMonth = parts[1] - 1;
+      }
+
+      state.calendar.isOpen = true;
+      popover.classList.remove("hidden");
+      triggerBtn.setAttribute("aria-expanded", "true");
+      renderMiniCalendar();
+    }
+
+    function closeCalendarPopup() {
+      const popover = document.getElementById("mini-calendar-popover");
+      const triggerBtn = document.getElementById("btn-open-calendar");
+      state.calendar.isOpen = false;
+      popover.classList.add("hidden");
+      triggerBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function changeCalendarMonth(delta) {
+      let newMonth = state.calendar.viewMonth + delta;
+      let newYear = state.calendar.viewYear;
+      if (newMonth < 0) {
+        newMonth = 11;
+        newYear -= 1;
+      } else if (newMonth > 11) {
+        newMonth = 0;
+        newYear += 1;
+      }
+      state.calendar.viewMonth = newMonth;
+      state.calendar.viewYear = newYear;
+      renderMiniCalendar();
+    }
+
+    function jumpCalendarToToday() {
+      const parts = TODAY_ISO.split("-").map(Number);
+      state.calendar.viewYear = parts[0];
+      state.calendar.viewMonth = parts[1] - 1;
+      renderMiniCalendar();
+    }
+
+    function selectCalendarDate(isoDate) {
+      // Clicking the already-selected specific date toggles/clears the date filter
+      if (state.filters.dateMode === "SPECIFIC" && state.filters.specificDate === isoDate) {
+        clearCalendarDateFilter();
+        return;
+      }
+
+      state.filters.dateMode = "SPECIFIC";
+      state.filters.specificDate = isoDate;
+      updateDateFilterControlsUI();
+      renderMissionCards();
+      closeCalendarPopup();
+    }
+
+    function clearCalendarDateFilter() {
+      state.filters.dateMode = "ALL";
+      state.filters.specificDate = "";
+      updateDateFilterControlsUI();
+      renderMissionCards();
+      closeCalendarPopup();
+    }
+
+    function getMissionDatesSetForCalendar() {
+      const { studentName } = state.filters;
+      const dateSet = new Set();
+
+      state.missions.forEach((m) => {
+        if (!m.date) return;
+        if (studentName !== "ALL") {
+          if (Array.isArray(m.crew) && m.crew.includes(studentName)) {
+            dateSet.add(m.date);
+          }
+        } else {
+          dateSet.add(m.date);
+        }
+      });
+
+      return dateSet;
+    }
+
+    function renderMiniCalendar() {
+      const monthLabel = document.getElementById("cal-month-year-label");
+      const grid = document.getElementById("mini-calendar-grid");
+      const legendText = document.getElementById("cal-legend-text");
+
+      const year = state.calendar.viewYear;
+      const month = state.calendar.viewMonth;
+
+      const headerDate = new Date(year, month, 1);
+      monthLabel.textContent = headerDate.toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric",
+      });
+
+      // Update subtle legend to reflect whether dots are filtered to a specific student
+      if (state.filters.studentName !== "ALL") {
+        const stu = getStudentByName(state.filters.studentName);
+        legendText.textContent = stu ? `${stu.name}'s shoot` : "Assigned shoot";
+      } else {
+        legendText.textContent = "Photo/Video Mission";
+      }
+
+      const missionDates = getMissionDatesSetForCalendar();
+      const firstDayWeekday = new Date(year, month, 1).getDay(); // 0 (Sun) - 6 (Sat)
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      const activeSelectedIso =
+        state.filters.dateMode === "SPECIFIC" || state.filters.dateMode === "TODAY"
+          ? state.filters.specificDate
+          : "";
+
+      let cellsHTML = "";
+
+      // Leading empty cells before the 1st of the month
+      for (let i = 0; i < firstDayWeekday; i++) {
+        cellsHTML += `<div class="h-9"></div>`;
+      }
+
+      // Day cells (1..daysInMonth)
+      for (let day = 1; day <= daysInMonth; day++) {
+        const mm = String(month + 1).padStart(2, "0");
+        const dd = String(day).padStart(2, "0");
+        const iso = `${year}-${mm}-${dd}`;
+
+        const isToday = iso === TODAY_ISO;
+        const isSelected = iso === activeSelectedIso;
+        const hasMission = missionDates.has(iso);
+
+        let btnClasses =
+          "relative h-9 w-full rounded-xl flex flex-col items-center justify-center text-xs transition-all cursor-pointer select-none ";
+        if (isSelected) {
+          btnClasses += "bg-indigo-600 text-white font-bold shadow-2xs";
+        } else if (isToday) {
+          btnClasses += "ring-1.5 ring-indigo-500 bg-indigo-50/60 text-indigo-800 font-bold hover:bg-indigo-100/70";
+        } else if (hasMission) {
+          btnClasses += "text-slate-900 font-semibold hover:bg-indigo-50";
+        } else {
+          btnClasses += "text-slate-600 font-medium hover:bg-slate-100";
+        }
+
+        const dotClasses = isSelected
+          ? "w-1.5 h-1.5 rounded-full bg-white mt-0.5"
+          : "w-1.5 h-1.5 rounded-full bg-indigo-600 mt-0.5";
+
+        cellsHTML += `
+          <button
+            type="button"
+            onclick="selectCalendarDate('${iso}')"
+            class="${btnClasses}"
+            aria-label="${formatReadableDate(iso)}${hasMission ? ' (has photo/video mission)' : ''}"
+          >
+            <span class="leading-none">${day}</span>
+            ${
+              hasMission
+                ? `<span class="${dotClasses}"></span>`
+                : `<span class="w-1.5 h-1.5 mt-0.5 opacity-0"></span>`
+            }
+          </button>
+        `;
+      }
+
+      grid.innerHTML = cellsHTML;
+    }
+
+    // Close calendar popover when clicking outside or pressing Escape
+    document.addEventListener("click", (e) => {
+      if (!state.calendar.isOpen) return;
+      const anchor = document.getElementById("calendar-popover-anchor");
+      if (anchor && !anchor.contains(e.target)) {
+        closeCalendarPopup();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state.calendar.isOpen) {
+        closeCalendarPopup();
+      }
+    });
+
+    // =========================================================================
+    // MISSION CARDS RENDERING
+    // =========================================================================
     function renderMissionCards() {
       const container = document.getElementById("mission-cards-container");
       const summaryEl = document.getElementById("filter-summary-text");
@@ -1139,10 +991,10 @@
             statusBadgeHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-slate-100 text-slate-600 border border-slate-200">Completed</span>`;
           }
 
-          const countBadgeClass =
+          const countBadgeHTML =
             sessionCount > 1
-              ? "bg-emerald-50 text-emerald-700 border-emerald-200/80 font-semibold"
-              : "bg-slate-50 text-slate-600 border-slate-200/80 font-medium";
+              ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] border bg-emerald-50 text-emerald-700 border-emerald-200/80 font-semibold">Count: ${sessionCount}</span>`
+              : "";
 
           // Crew Pills formatted as "班別 · 姓名"
           const crewList = Array.isArray(m.crew) ? m.crew : [];
@@ -1175,57 +1027,6 @@
                   .join("")
               : `<span class="text-xs italic text-slate-400">No crew assigned yet</span>`;
 
-          // Teacher Mode Card Actions (Edit & Delete with inline 2-step delete confirmation)
-          let teacherCardActionsHTML = "";
-          if (state.isTeacherUnlocked) {
-            if (state.confirmDeleteId === m.id) {
-              teacherCardActionsHTML = `
-                <div class="inline-flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-xl">
-                  <span class="text-[11px] font-semibold text-rose-700">Delete?</span>
-                  <button
-                    type="button"
-                    onclick="confirmDeleteMission('${escapeHTML(m.id)}')"
-                    class="px-2 py-0.5 rounded-lg text-[11px] font-bold text-white bg-rose-600 hover:bg-rose-700 cursor-pointer"
-                  >
-                    Yes
-                  </button>
-                  <button
-                    type="button"
-                    onclick="cancelDeleteMission()"
-                    class="px-2 py-0.5 rounded-lg text-[11px] font-medium text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 cursor-pointer"
-                  >
-                    No
-                  </button>
-                </div>
-              `;
-            } else {
-              teacherCardActionsHTML = `
-                <div class="inline-flex items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onclick="openMissionDrawer('${escapeHTML(m.id)}')"
-                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 transition-colors cursor-pointer"
-                  >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                    </svg>
-                    <span>Edit</span>
-                  </button>
-                  <button
-                    type="button"
-                    onclick="requestDeleteMission('${escapeHTML(m.id)}')"
-                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/80 transition-colors cursor-pointer"
-                  >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                    </svg>
-                    <span>Delete</span>
-                  </button>
-                </div>
-              `;
-            }
-          }
-
           return `
             <article class="bg-white border ${cardFrameClass} rounded-2xl p-4 sm:p-5 shadow-sm transition-all">
               <div class="flex items-start gap-3.5 sm:gap-4">
@@ -1239,21 +1040,13 @@
 
                 <!-- Right: Scannable Mission Body -->
                 <div class="flex-1 min-w-0">
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                    <div class="flex flex-wrap items-center gap-2">
-                      ${statusBadgeHTML}
-                      <span class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-slate-700">
-                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                        ${escapeHTML(formatReadableDate(m.date))}
-                      </span>
-                      <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] border ${countBadgeClass}">
-                        Count: ${sessionCount}
-                      </span>
-                    </div>
-
-                    ${teacherCardActionsHTML}
+                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    ${statusBadgeHTML}
+                    <span class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-slate-700">
+                      <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
+                      ${escapeHTML(formatReadableDate(m.date))}
+                    </span>
+                    ${countBadgeHTML}
                   </div>
 
                   <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-2">
@@ -1264,9 +1057,7 @@
                     m.notes
                       ? `
                       <div class="mb-3 bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-600 flex items-start gap-2">
-                        <svg class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
+                        <i data-lucide="info" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i>
                         <span>${escapeHTML(m.notes)}</span>
                       </div>
                     `
@@ -1285,450 +1076,16 @@
           `;
         })
         .join("");
+
+      refreshLucideIcons();
     }
-
-    // =========================================================================
-    // TEACHER MODE & PASSCODE AUTHENTICATION
-    // =========================================================================
-    function syncTeacherUIState() {
-      const btn = document.getElementById("btn-teacher-mode");
-      const icon = document.getElementById("icon-teacher-state");
-      const label = document.getElementById("label-teacher-state");
-      const controlBar = document.getElementById("teacher-control-bar");
-      const sheetLink = document.getElementById("link-open-sheet");
-
-      if (state.isTeacherUnlocked) {
-        btn.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors cursor-pointer";
-        icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />`;
-        label.textContent = "Teacher Active";
-        controlBar.classList.remove("hidden");
-
-        const activeSheetUrl = (GOOGLE_SHEET_URL || "").trim() || state.detectedSheetUrl;
-        if (activeSheetUrl) {
-          sheetLink.href = activeSheetUrl;
-          sheetLink.classList.remove("hidden");
-        } else {
-          sheetLink.classList.add("hidden");
-        }
-      } else {
-        btn.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 transition-colors cursor-pointer";
-        icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />`;
-        label.textContent = "Teacher Mode";
-        controlBar.classList.add("hidden");
-      }
-    }
-
-    function handleTeacherHeaderClick() {
-      if (state.isTeacherUnlocked) {
-        document.getElementById("teacher-control-bar").scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } else {
-        openPasscodeModal(false);
-      }
-    }
-
-    function openPasscodeModal(isRetry = false) {
-      const modal = document.getElementById("passcode-modal");
-      const input = document.getElementById("input-teacher-passcode");
-      const errorBox = document.getElementById("passcode-error-msg");
-      const demoHint = document.getElementById("passcode-demo-hint");
-      const subtitle = document.getElementById("passcode-modal-subtitle");
-
-      input.value = "";
-      if (!state.isLiveMode) {
-        demoHint.classList.remove("hidden");
-      } else {
-        demoHint.classList.add("hidden");
-      }
-
-      if (isRetry) {
-        subtitle.textContent = "Re-enter passcode to complete your pending save";
-        errorBox.textContent = "Incorrect Teacher Passcode. Please try again to save your edits.";
-        errorBox.classList.remove("hidden");
-      } else {
-        subtitle.textContent = "Enter your Teacher Passcode to add or edit missions";
-        errorBox.classList.add("hidden");
-      }
-
-      modal.classList.remove("hidden");
-      setTimeout(() => input.focus(), 50);
-    }
-
-    function closePasscodeModal() {
-      state.pendingSaveRetry = false;
-      document.getElementById("passcode-modal").classList.add("hidden");
-    }
-
-    async function submitPasscodeForm(event) {
-      event.preventDefault();
-      const input = document.getElementById("input-teacher-passcode");
-      const remember = document.getElementById("checkbox-remember-passcode").checked;
-      const errorBox = document.getElementById("passcode-error-msg");
-      const entered = (input.value || "").trim();
-
-      if (!entered) {
-        errorBox.textContent = "Please enter a Teacher Passcode.";
-        errorBox.classList.remove("hidden");
-        return;
-      }
-
-      // In Demo Mode, validate against DEMO_PASSCODE ("CampusTV2026")
-      if (!state.isLiveMode && entered !== DEMO_PASSCODE) {
-        errorBox.textContent = `Incorrect passcode. Use "${DEMO_PASSCODE}" in Demo Mode.`;
-        errorBox.classList.remove("hidden");
-        return;
-      }
-
-      state.isTeacherUnlocked = true;
-      state.teacherPasscode = entered;
-
-      try {
-        sessionStorage.setItem(STORAGE_KEY_PASSCODE, entered);
-        if (remember) {
-          localStorage.setItem(STORAGE_KEY_PASSCODE, entered);
-        } else {
-          localStorage.removeItem(STORAGE_KEY_PASSCODE);
-        }
-      } catch (_) {}
-
-      const shouldRetrySave = state.pendingSaveRetry;
-      state.pendingSaveRetry = false;
-      document.getElementById("passcode-modal").classList.add("hidden");
-
-      syncTeacherUIState();
-      renderMissionCards();
-
-      if (shouldRetrySave) {
-        const result = await persistMissionsToBackend();
-        if (!result.ok) {
-          showToast(result.error, "error");
-          if (result.error.toLowerCase().includes("passcode")) {
-            state.pendingSaveRetry = true;
-            openPasscodeModal(true);
-          }
-        }
-      } else {
-        showToast("Teacher Mode unlocked");
-      }
-    }
-
-    function lockTeacherMode() {
-      state.isTeacherUnlocked = false;
-      state.teacherPasscode = "";
-      state.confirmDeleteId = null;
-      try {
-        sessionStorage.removeItem(STORAGE_KEY_PASSCODE);
-        localStorage.removeItem(STORAGE_KEY_PASSCODE);
-      } catch (_) {}
-
-      syncTeacherUIState();
-      renderMissionCards();
-      showToast("Teacher Mode locked");
-    }
-
-    // =========================================================================
-    // DELETE MISSION (Inline 2-Step Confirmation)
-    // =========================================================================
-    function requestDeleteMission(missionId) {
-      state.confirmDeleteId = missionId;
-      renderMissionCards();
-    }
-
-    function cancelDeleteMission() {
-      state.confirmDeleteId = null;
-      renderMissionCards();
-    }
-
-    async function confirmDeleteMission(missionId) {
-      const backup = [...state.missions];
-      state.confirmDeleteId = null;
-      state.missions = state.missions.filter((m) => m.id !== missionId);
-      renderStudentDropdown();
-      renderMissionCards();
-
-      const result = await persistMissionsToBackend();
-      if (!result.ok) {
-        showToast(result.error, "error");
-        if (result.error.toLowerCase().includes("passcode")) {
-          state.pendingSaveRetry = true;
-          openPasscodeModal(true);
-        } else {
-          state.missions = backup;
-          renderStudentDropdown();
-          renderMissionCards();
-        }
-      }
-    }
-
-    // =========================================================================
-    // SLIDE-OVER DRAWER: QUICK ADD / EDIT MISSION
-    // =========================================================================
-    function openMissionDrawer(missionId) {
-      const wrapper = document.getElementById("mission-drawer-wrapper");
-      const backdrop = document.getElementById("mission-drawer-backdrop");
-      const panel = document.getElementById("mission-drawer-panel");
-
-      const titleEl = document.getElementById("drawer-title");
-      const idInput = document.getElementById("drawer-mission-id");
-      const eventInput = document.getElementById("drawer-event-title");
-      const dateInput = document.getElementById("drawer-event-date");
-      const countInput = document.getElementById("drawer-event-count");
-      const notesInput = document.getElementById("drawer-event-notes");
-      const searchInput = document.getElementById("drawer-crew-search");
-
-      searchInput.value = "";
-
-      if (missionId) {
-        const mission = state.missions.find((m) => m.id === missionId);
-        if (!mission) return;
-        titleEl.textContent = "Edit Mission";
-        idInput.value = mission.id;
-        eventInput.value = mission.title || "";
-        dateInput.value = mission.date || TODAY_ISO;
-        countInput.value = Number(mission.count) || 1;
-        notesInput.value = mission.notes || "";
-        state.drawer.selectedIcon = mission.icon || "🎬";
-        state.drawer.selectedCrewNames = Array.isArray(mission.crew) ? [...mission.crew] : [];
-      } else {
-        titleEl.textContent = "Quick Add Mission";
-        idInput.value = "";
-        eventInput.value = "";
-        dateInput.value = TODAY_ISO;
-        countInput.value = 1;
-        notesInput.value = "";
-        state.drawer.selectedIcon = "🎬";
-        state.drawer.selectedCrewNames = [];
-      }
-
-      renderDrawerEmojiPicker();
-      renderDrawerCrewPills();
-
-      wrapper.classList.remove("hidden");
-      requestAnimationFrame(() => {
-        backdrop.classList.remove("opacity-0");
-        panel.classList.remove("translate-x-full");
-      });
-    }
-
-    function closeMissionDrawer() {
-      const wrapper = document.getElementById("mission-drawer-wrapper");
-      const backdrop = document.getElementById("mission-drawer-backdrop");
-      const panel = document.getElementById("mission-drawer-panel");
-
-      backdrop.classList.add("opacity-0");
-      panel.classList.add("translate-x-full");
-
-      setTimeout(() => {
-        wrapper.classList.add("hidden");
-      }, 210);
-    }
-
-    function renderDrawerEmojiPicker() {
-      const grid = document.getElementById("drawer-emoji-grid");
-      grid.innerHTML = CURATED_EMOJIS.map((emoji) => {
-        const active = state.drawer.selectedIcon === emoji;
-        return `
-          <button
-            type="button"
-            onclick="selectDrawerEmoji('${emoji}')"
-            class="h-10 sm:h-11 rounded-xl text-xl flex items-center justify-center transition-all cursor-pointer ${
-              active
-                ? "bg-indigo-600 ring-2 ring-indigo-300 shadow-xs scale-105"
-                : "bg-slate-50 hover:bg-indigo-50 border border-slate-200/80"
-            }"
-            aria-label="Choose ${emoji}"
-          >
-            ${emoji}
-          </button>
-        `;
-      }).join("");
-    }
-
-    function selectDrawerEmoji(emoji) {
-      state.drawer.selectedIcon = emoji;
-      renderDrawerEmojiPicker();
-    }
-
-    function adjustDrawerCount(delta) {
-      const input = document.getElementById("drawer-event-count");
-      const current = Number(input.value) || 1;
-      input.value = Math.max(1, Math.min(20, current + delta));
-    }
-
-    function renderDrawerCrewPills() {
-      const container = document.getElementById("drawer-crew-pills");
-      const query = (document.getElementById("drawer-crew-search").value || "").trim().toLowerCase();
-      const countLabel = document.getElementById("drawer-crew-selected-count");
-      const rowsHint = document.getElementById("drawer-sheet-rows-hint");
-
-      const selectedCount = state.drawer.selectedCrewNames.length;
-      countLabel.textContent = `${selectedCount} selected`;
-      rowsHint.textContent = `${selectedCount} row${selectedCount === 1 ? "" : "s"} in Sheet`;
-
-      const sortedStudents = [...state.students].sort((a, b) => {
-        const classCmp = (a.className || "").localeCompare(b.className || "");
-        if (classCmp !== 0) return classCmp;
-        const noCmp = (a.classNo || "").localeCompare(b.classNo || "");
-        if (noCmp !== 0) return noCmp;
-        return (a.name || "").localeCompare(b.name || "");
-      });
-
-      const matches = sortedStudents.filter((s) => {
-        if (!query) return true;
-        return (
-          (s.className || "").toLowerCase().includes(query) ||
-          (s.studentId || "").toLowerCase().includes(query) ||
-          (s.name || "").toLowerCase().includes(query)
-        );
-      });
-
-      if (matches.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 py-2">No students match "${escapeHTML(query)}".</p>`;
-        return;
-      }
-
-      container.innerHTML = matches
-        .map((s) => {
-          const isSelected = state.drawer.selectedCrewNames.includes(s.name);
-          const pillStyle = isSelected
-            ? "bg-indigo-600 text-white border-indigo-600 font-semibold shadow-2xs"
-            : "bg-white text-slate-700 border-slate-200 hover:border-indigo-300 font-medium";
-
-          return `
-            <button
-              type="button"
-              onclick="toggleDrawerCrewMember('${escapeHTML(s.name)}')"
-              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs border transition-all cursor-pointer ${pillStyle}"
-            >
-              <span>${isSelected ? "✓" : "+"}</span>
-              ${
-                s.className
-                  ? `<span class="${isSelected ? "text-indigo-200" : "text-slate-400"} font-bold">${escapeHTML(s.className)} ·</span>`
-                  : ""
-              }
-              <span>${escapeHTML(s.name)}</span>
-            </button>
-          `;
-        })
-        .join("");
-    }
-
-    function toggleDrawerCrewMember(studentName) {
-      const idx = state.drawer.selectedCrewNames.indexOf(studentName);
-      if (idx === -1) {
-        state.drawer.selectedCrewNames.push(studentName);
-      } else {
-        state.drawer.selectedCrewNames.splice(idx, 1);
-      }
-      renderDrawerCrewPills();
-    }
-
-    function setDrawerSavingState(isSaving) {
-      const btn = document.getElementById("btn-drawer-save");
-      const spinner = document.getElementById("icon-save-spinner");
-      const check = document.getElementById("icon-save-check");
-      const label = document.getElementById("label-drawer-save");
-
-      btn.disabled = isSaving;
-      if (isSaving) {
-        spinner.classList.remove("hidden");
-        check.classList.add("hidden");
-        label.textContent = "Syncing...";
-      } else {
-        spinner.classList.add("hidden");
-        check.classList.remove("hidden");
-        label.textContent = "Save & Sync";
-      }
-    }
-
-    async function handleSaveMissionForm(event) {
-      event.preventDefault();
-
-      const missionId = document.getElementById("drawer-mission-id").value;
-      const title = document.getElementById("drawer-event-title").value.trim();
-      const date = document.getElementById("drawer-event-date").value;
-      const count = Math.max(1, Number(document.getElementById("drawer-event-count").value) || 1);
-      const notes = document.getElementById("drawer-event-notes").value.trim();
-      const icon = state.drawer.selectedIcon || "🎬";
-      const crew = [...state.drawer.selectedCrewNames];
-
-      if (!title || !date) return;
-
-      const crewDetails = crew.map((memberName) => {
-        const stu = getStudentByName(memberName);
-        return {
-          studentId: stu ? stu.studentId : "",
-          name: memberName,
-          className: stu ? stu.className : "",
-          classNo: stu ? stu.classNo : "",
-        };
-      });
-
-      const status = date < TODAY_ISO ? "Completed" : "Upcoming";
-
-      setDrawerSavingState(true);
-
-      if (missionId) {
-        const idx = state.missions.findIndex((m) => m.id === missionId);
-        if (idx !== -1) {
-          state.missions[idx] = {
-            ...state.missions[idx],
-            title,
-            date,
-            count,
-            notes,
-            icon,
-            crew,
-            crewDetails,
-            status,
-          };
-        }
-      } else {
-        state.missions.push({
-          id: `mission_${Date.now()}`,
-          title,
-          date,
-          count,
-          notes,
-          icon,
-          crew,
-          crewDetails,
-          status,
-        });
-      }
-
-      renderStudentDropdown();
-      renderMissionCards();
-
-      const result = await persistMissionsToBackend();
-      setDrawerSavingState(false);
-
-      if (result.ok) {
-        closeMissionDrawer();
-      } else {
-        showToast(result.error, "error");
-        if (result.error.toLowerCase().includes("passcode")) {
-          // Keep edits intact in state and re-prompt for passcode
-          closeMissionDrawer();
-          state.pendingSaveRetry = true;
-          openPasscodeModal(true);
-        }
-      }
-    }
-
-    // Close modals/drawer on Escape key
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closePasscodeModal();
-        closeMissionDrawer();
-      }
-    });
 
     // =========================================================================
     // INITIALIZE APPLICATION
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
-      restoreSavedPasscodeSession();
-      syncTeacherUIState();
+      updateDateFilterControlsUI();
+      refreshLucideIcons();
       loadBoardData(false);
     });
   </script>
