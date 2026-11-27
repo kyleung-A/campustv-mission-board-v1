@@ -1,4 +1,9 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>CampusTV Mission Board</title>
   <!-- Google Font: Inter & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,15 +24,19 @@
     };
   </script>
   <style>
+    html,
     body {
+      max-width: 100%;
+      overflow-x: hidden;
       background-color: #F8FAFC;
       color: #0F172A;
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
     }
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(8px);
       }
       to {
         opacity: 1;
@@ -42,41 +51,41 @@
 <body class="min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
 
   <!-- =======================================================================
-       TOP NAVIGATION HEADER (Minimal Student Mission Board)
+       TOP NAVIGATION HEADER (Adaptive Mobile & Desktop Header)
        ======================================================================= -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-3">
       <!-- Brand Identity & Live Connection Pill -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
           <i data-lucide="video" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <h1 class="text-base sm:text-xl font-bold tracking-tight text-slate-900 truncate">
               CampusTV Mission Board
             </h1>
             <span
               id="status-pill"
-              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/80"
+              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/80 shrink-0"
             >
               <span id="status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-              <span id="status-text">Demo Data</span>
+              <span id="status-text">Demo Mode</span>
             </span>
           </div>
-          <p class="text-xs text-slate-500 mt-0.5 truncate">
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5 truncate">
             Student Crew Dispatch &amp; Shooting Schedule
           </p>
         </div>
       </div>
 
-      <!-- Manual Refresh Action -->
+      <!-- Manual Refresh Action (Minimum 44px touch target) -->
       <div class="flex items-center shrink-0">
         <button
           type="button"
           id="btn-refresh"
           onclick="loadBoardData(true)"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 active:bg-slate-200/70 border border-slate-200 transition-colors cursor-pointer"
+          class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 active:bg-slate-200/70 border border-slate-200 transition-colors cursor-pointer"
           title="Reload schedule from Google Sheet"
         >
           <i id="icon-refresh" data-lucide="refresh-cw" class="w-4 h-4 text-slate-500"></i>
@@ -89,23 +98,23 @@
   <!-- =======================================================================
        MAIN CONTENT AREA
        ======================================================================= -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-7 space-y-4 sm:space-y-6">
 
     <!-- =====================================================================
-         STUDENT VIEW FILTER BAR & MINI CALENDAR POPOVER
+         STUDENT VIEW FILTER BAR (Stacked Touch Layout on Mobile, Single-Row on Desktop)
          ===================================================================== -->
     <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-        <!-- Filter by Student Dropdown -->
-        <div class="md:col-span-5">
-          <label for="filter-student" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+      <div class="flex flex-col md:flex-row md:items-end gap-4">
+        <!-- Filter by Student Dropdown (16px text-base prevents iOS Safari auto-zoom) -->
+        <div class="w-full md:w-80 lg:w-96 shrink-0">
+          <label for="filter-student" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
             Filter by Student
           </label>
           <div class="relative">
             <select
               id="filter-student"
               onchange="handleStudentFilterChange(this.value)"
-              class="w-full appearance-none bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-3.5 py-2.5 pr-9 text-sm font-medium text-slate-800 transition-colors outline-none cursor-pointer"
+              class="w-full h-11 min-h-[44px] appearance-none bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-3.5 pr-10 text-base sm:text-sm font-medium text-slate-800 transition-colors outline-none cursor-pointer"
             >
               <!-- Populated dynamically -->
             </select>
@@ -116,40 +125,42 @@
         </div>
 
         <!-- Filter by Date Quick Pills + Mini Calendar Popup Trigger -->
-        <div class="md:col-span-7">
-          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+        <div class="flex-1 min-w-0">
+          <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
             Filter by Date
           </span>
-          <div class="flex flex-wrap items-center gap-2">
-            <!-- Quick Scope Pills -->
-            <div class="inline-flex p-1 bg-slate-100 border border-slate-200/70 rounded-xl">
-              <button
-                type="button"
-                id="pill-date-all"
-                onclick="setQuickDateMode('ALL')"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-2xs cursor-pointer"
-              >
-                All Dates
-              </button>
-              <button
-                type="button"
-                id="pill-date-today"
-                onclick="setQuickDateMode('TODAY')"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer"
-              >
-                Today
-              </button>
-              <button
-                type="button"
-                id="pill-date-upcoming"
-                onclick="setQuickDateMode('UPCOMING')"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer"
-              >
-                Upcoming
-              </button>
-            </div>
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+            <!-- All Dates Pill -->
+            <button
+              type="button"
+              id="pill-date-all"
+              onclick="setQuickDateMode('ALL')"
+              class="min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-2xs cursor-pointer flex items-center justify-center"
+            >
+              All Dates
+            </button>
 
-            <!-- Compact Calendar Popup Button & Popover Container -->
+            <!-- Today Pill -->
+            <button
+              type="button"
+              id="pill-date-today"
+              onclick="setQuickDateMode('TODAY')"
+              class="min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer flex items-center justify-center"
+            >
+              Today
+            </button>
+
+            <!-- Upcoming Pill -->
+            <button
+              type="button"
+              id="pill-date-upcoming"
+              onclick="setQuickDateMode('UPCOMING')"
+              class="min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer flex items-center justify-center"
+            >
+              Upcoming
+            </button>
+
+            <!-- Calendar Popup Button -->
             <div class="relative" id="calendar-popover-anchor">
               <button
                 type="button"
@@ -157,83 +168,11 @@
                 onclick="toggleCalendarPopup(event)"
                 aria-expanded="false"
                 aria-haspopup="dialog"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer"
+                class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer"
               >
                 <i data-lucide="calendar" class="w-4 h-4 text-indigo-600 shrink-0"></i>
                 <span id="label-calendar-btn">Calendar</span>
               </button>
-
-              <!-- Lightweight Popup Mini-Calendar (280px–310px wide) -->
-              <div
-                id="mini-calendar-popover"
-                role="dialog"
-                aria-label="Mission Calendar"
-                class="hidden absolute left-0 sm:left-auto sm:right-0 mt-2 w-[292px] sm:w-[304px] bg-white border border-slate-200 rounded-2xl shadow-xl p-3.5 z-40 animate-fade-up"
-              >
-                <!-- Month Header & Prev/Next Controls -->
-                <div class="flex items-center justify-between mb-2.5">
-                  <button
-                    type="button"
-                    onclick="changeCalendarMonth(-1)"
-                    class="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
-                    aria-label="Previous month"
-                  >
-                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                  </button>
-                  <span id="cal-month-year-label" class="text-xs sm:text-sm font-bold text-slate-900 tracking-tight">
-                    Month Year
-                  </span>
-                  <button
-                    type="button"
-                    onclick="changeCalendarMonth(1)"
-                    class="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
-                    aria-label="Next month"
-                  >
-                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                  </button>
-                </div>
-
-                <!-- Weekday Column Headers -->
-                <div class="grid grid-cols-7 text-center mb-1">
-                  <span class="text-[10px] font-bold uppercase text-slate-400 py-1">Su</span>
-                  <span class="text-[10px] font-bold uppercase text-slate-400 py-1">Mo</span>
-                  <span class="text-[10px] font-bold uppercase text-slate-400 py-1">Tu</span>
-                  <span class="text-[10px] font-bold uppercase text-slate-400 py-1">We</span>
-                  <span class="text-[10px] font-bold uppercase text-slate-400 py-1">Th</span>
-                  <span class="text-[10px] font-bold uppercase text-slate-400 py-1">Fr</span>
-                  <span class="text-[10px] font-bold uppercase text-slate-400 py-1">Sa</span>
-                </div>
-
-                <!-- 7-Column Date Grid -->
-                <div id="mini-calendar-grid" class="grid grid-cols-7 gap-1">
-                  <!-- Populated dynamically -->
-                </div>
-
-                <!-- Legend & Clear Date Footer -->
-                <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px]">
-                  <div class="flex items-center gap-1.5 text-slate-500 min-w-0">
-                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 shrink-0"></span>
-                    <span id="cal-legend-text" class="truncate">Photo/Video Mission</span>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onclick="jumpCalendarToToday()"
-                      class="font-semibold text-slate-600 hover:text-indigo-600 transition-colors cursor-pointer"
-                    >
-                      Today
-                    </button>
-                    <button
-                      type="button"
-                      id="btn-cal-clear-date"
-                      onclick="clearCalendarDateFilter()"
-                      class="hidden font-semibold text-rose-600 hover:text-rose-700 transition-colors cursor-pointer"
-                    >
-                      Clear Date
-                    </button>
-                  </div>
-                </div>
-              </div>
             </div>
 
             <!-- Reset All Filters Button -->
@@ -241,9 +180,9 @@
               type="button"
               id="btn-reset-filters"
               onclick="resetAllFilters()"
-              class="hidden inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/80 transition-colors ml-auto sm:ml-0 cursor-pointer"
+              class="hidden col-span-2 sm:col-span-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200/80 transition-colors sm:ml-auto cursor-pointer"
             >
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              <i data-lucide="x" class="w-4 h-4"></i>
               <span>Reset</span>
             </button>
           </div>
@@ -251,16 +190,16 @@
       </div>
 
       <!-- Filter Summary Row -->
-      <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
         <p id="filter-summary-text">Showing all scheduled missions</p>
-        <div id="student-workload-pill" class="hidden inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200/80 font-semibold"></div>
+        <div id="student-workload-pill" class="hidden inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200/80 font-semibold text-xs sm:text-sm"></div>
       </div>
     </section>
 
     <!-- =====================================================================
-         CHRONOLOGICAL MISSION CARDS FEED
+         RESPONSIVE MISSION CARDS GRID (1-Col Mobile, 2-Col Tablet, 3-Col Desktop)
          ===================================================================== -->
-    <section id="mission-cards-container" class="space-y-3.5">
+    <section id="mission-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 lg:gap-5">
       <!-- Populated dynamically -->
     </section>
 
@@ -269,13 +208,106 @@
   <!-- =======================================================================
        FOOTER
        ======================================================================= -->
-  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-slate-200/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+  <footer class="max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-6 border-t border-slate-200/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-400">
     <p>CampusTV Mission Board · Student Crew Dispatch</p>
     <p id="footer-sync-timestamp">Ready</p>
   </footer>
 
+  <!-- =======================================================================
+       RESPONSIVE CALENDAR MODAL / POPOVER OVERLAY
+       (Bottom-sheet on mobile phones, centered/anchored modal card on tablet & desktop)
+       ======================================================================= -->
+  <div
+    id="mini-calendar-backdrop"
+    onclick="handleCalendarBackdropClick(event)"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mission Calendar"
+    class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-3 sm:p-4 z-50"
+  >
+    <div
+      id="mini-calendar-card"
+      class="w-full max-w-sm bg-white border border-slate-200 rounded-2xl shadow-2xl p-4 sm:p-5 animate-fade-up"
+    >
+      <!-- Month Header & Large Touch Prev/Next Controls (44px x 44px) -->
+      <div class="flex items-center justify-between mb-3">
+        <button
+          type="button"
+          onclick="changeCalendarMonth(-1)"
+          class="w-11 h-11 rounded-xl flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 active:bg-slate-200/70 transition-colors cursor-pointer"
+          aria-label="Previous month"
+        >
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+
+        <div class="text-center">
+          <span id="cal-month-year-label" class="block text-base font-bold text-slate-900 tracking-tight">
+            Month Year
+          </span>
+          <span id="cal-legend-text" class="block text-xs text-slate-500 mt-0.5">
+            Dot = Photo/Video Mission
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onclick="changeCalendarMonth(1)"
+          class="w-11 h-11 rounded-xl flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 active:bg-slate-200/70 transition-colors cursor-pointer"
+          aria-label="Next month"
+        >
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Weekday Column Headers -->
+      <div class="grid grid-cols-7 text-center mb-1.5">
+        <span class="text-xs font-bold uppercase text-slate-400 py-1">Su</span>
+        <span class="text-xs font-bold uppercase text-slate-400 py-1">Mo</span>
+        <span class="text-xs font-bold uppercase text-slate-400 py-1">Tu</span>
+        <span class="text-xs font-bold uppercase text-slate-400 py-1">We</span>
+        <span class="text-xs font-bold uppercase text-slate-400 py-1">Th</span>
+        <span class="text-xs font-bold uppercase text-slate-400 py-1">Fr</span>
+        <span class="text-xs font-bold uppercase text-slate-400 py-1">Sa</span>
+      </div>
+
+      <!-- 7-Column Date Grid (44px tall thumb-friendly day cells) -->
+      <div id="mini-calendar-grid" class="grid grid-cols-7 gap-1">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Footer Controls: Today Jump, Clear Date, Close -->
+      <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onclick="jumpCalendarToToday()"
+          class="min-h-[44px] px-3.5 rounded-xl text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors cursor-pointer"
+        >
+          Today
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="btn-cal-clear-date"
+            onclick="clearCalendarDateFilter()"
+            class="hidden min-h-[44px] px-3.5 rounded-xl text-sm font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200/80 transition-colors cursor-pointer"
+          >
+            Clear Date
+          </button>
+          <button
+            type="button"
+            onclick="closeCalendarPopup()"
+            class="min-h-[44px] px-4 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 transition-colors cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Stack -->
-  <div id="toast-stack" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2 max-w-sm"></div>
+  <div id="toast-stack" class="fixed bottom-4 left-3.5 right-3.5 sm:left-auto sm:right-5 sm:bottom-5 z-50 pointer-events-none flex flex-col gap-2 sm:max-w-sm"></div>
 
   <!-- =======================================================================
        APPLICATION LOGIC
@@ -287,7 +319,7 @@
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby4xD1hyvFPnLGMyNdjXauBF0OKZvBZ8FnrJ1rgPOeGymauW39lGz3-KGS8_9LGza1M/exec";
 
     // =========================================================================
-    // SAMPLE DEMO DATA (Used automatically when GOOGLE_SCRIPT_URL is placeholder)
+    // SAMPLE DEMO DATA (Used automatically when GOOGLE_SCRIPT_URL is empty)
     // =========================================================================
     function getLocalDateOffset(daysOffset = 0) {
       const d = new Date();
@@ -301,22 +333,18 @@
     const TODAY_ISO = getLocalDateOffset(0);
 
     const DEMO_STUDENTS = [
-      { className: "5A", classNo: "04", studentId: "s2024001", name: "Chan Ho Yin 陳浩然" },
-      { className: "5A", classNo: "18", studentId: "s2024002", name: "Wong Tsz Ching 黃梓晴" },
-      { className: "5B", classNo: "07", studentId: "s2024003", name: "Cheung Lok Man 張樂文" },
-      { className: "5C", classNo: "12", studentId: "s2024004", name: "Lau Wing Sze 劉詠詩" },
-      { className: "5C", classNo: "23", studentId: "s2024005", name: "Ng Ka Chun 吳家俊" },
-      { className: "4A", classNo: "03", studentId: "s2024006", name: "Lee Pak Hei 李柏希" },
-      { className: "4A", classNo: "15", studentId: "s2024007", name: "Lam Hiu Tung 林曉彤" },
-      { className: "4B", classNo: "09", studentId: "s2024008", name: "Ho Chun Kit 何俊傑" },
-      { className: "4B", classNo: "24", studentId: "s2024009", name: "Yeung Sum Yi 楊心怡" },
-      { className: "4C", classNo: "02", studentId: "s2024010", name: "Tam Yat Long 譚逸朗" },
-      { className: "4C", classNo: "19", studentId: "s2024011", name: "Kwok Tsz Yan 郭芷欣" },
-      { className: "3A", classNo: "05", studentId: "s2024012", name: "Yip Tsz Fung 葉子鋒" },
-      { className: "3A", classNo: "16", studentId: "s2024013", name: "Tang Wing Lam 鄧詠琳" },
-      { className: "3B", classNo: "08", studentId: "s2024014", name: "Fung Cheuk Yin 馮卓賢" },
-      { className: "3B", classNo: "22", studentId: "s2024015", name: "Cheng Ka Man 鄭嘉敏" },
-      { className: "3C", classNo: "14", studentId: "s2024016", name: "Poon Sze Nga 潘詩雅" },
+      { className: "4A", classNo: "01", studentId: "S202401", name: "Alex Chan 陳浩然" },
+      { className: "4A", classNo: "14", studentId: "S202402", name: "Chloe Wong 黃梓晴" },
+      { className: "4B", classNo: "06", studentId: "S202403", name: "Marcus Cheung 張樂文" },
+      { className: "4C", classNo: "11", studentId: "S202404", name: "Sophia Lau 劉詠詩" },
+      { className: "5A", classNo: "03", studentId: "S202405", name: "Ryan Ng 吳家俊" },
+      { className: "5A", classNo: "19", studentId: "S202406", name: "Emily Lam 林曉彤" },
+      { className: "5B", classNo: "08", studentId: "S202407", name: "Jason Ho 何俊傑" },
+      { className: "5B", classNo: "21", studentId: "S202408", name: "Grace Yeung 楊心怡" },
+      { className: "3A", classNo: "05", studentId: "S202409", name: "Ethan Lee 李柏希" },
+      { className: "3B", classNo: "12", studentId: "S202410", name: "Chloe Tam 譚逸朗" },
+      { className: "3C", classNo: "09", studentId: "S202411", name: "Lucas Yip 葉子鋒" },
+      { className: "2A", classNo: "16", studentId: "S202412", name: "Natalie Tang 鄧詠琳" },
     ];
 
     function buildDefaultDemoMissions() {
@@ -325,7 +353,7 @@
           id: "demo_1",
           date: getLocalDateOffset(0),
           title: "Inter-House Basketball Semi-Final",
-          crew: ["Chan Ho Yin 陳浩然", "Lee Pak Hei 李柏希", "Yip Tsz Fung 葉子鋒"],
+          crew: ["Alex Chan 陳浩然", "Ethan Lee 李柏希", "Lucas Yip 葉子鋒"],
           count: 1,
           notes: "School Hall · Courtside gimbal highlight video + 70-200mm action photos",
           icon: "🏀",
@@ -335,7 +363,7 @@
           id: "demo_2",
           date: getLocalDateOffset(0),
           title: "STEM Robotics Club Lunchtime Demo",
-          crew: ["Wong Tsz Ching 黃梓晴", "Lam Hiu Tung 林曉彤"],
+          crew: ["Chloe Wong 黃梓晴", "Emily Lam 林曉彤"],
           count: 1,
           notes: "Innovation Lab Rm 402 · 90-sec CampusTV News recap & student interviews",
           icon: "🔬",
@@ -345,7 +373,7 @@
           id: "demo_3",
           date: getLocalDateOffset(4),
           title: "Student Council Inauguration Assembly",
-          crew: ["Chan Ho Yin 陳浩然", "Cheung Lok Man 張樂文", "Ho Chun Kit 何俊傑", "Tang Wing Lam 鄧詠琳"],
+          crew: ["Alex Chan 陳浩然", "Marcus Cheung 張樂文", "Jason Ho 何俊傑", "Natalie Tang 鄧詠琳"],
           count: 1,
           notes: "Main Auditorium · Balcony tripod wide recording + stage badge-pinning stills",
           icon: "🎓",
@@ -355,7 +383,7 @@
           id: "demo_4",
           date: getLocalDateOffset(8),
           title: "Annual Music Concert Dress Rehearsal",
-          crew: ["Lau Wing Sze 劉詠詩", "Yeung Sum Yi 楊心怡", "Tam Yat Long 譚逸朗", "Fung Cheuk Yin 馮卓賢"],
+          crew: ["Sophia Lau 劉詠詩", "Grace Yeung 楊心怡", "Chloe Tam 譚逸朗"],
           count: 2,
           notes: "School Hall (2 sessions) · Bring f/2.8 prime lenses & wireless mic for conductor",
           icon: "🎵",
@@ -365,7 +393,7 @@
           id: "demo_5",
           date: getLocalDateOffset(-5),
           title: "Annual Athletics Meet Opening Ceremony",
-          crew: ["Chan Ho Yin 陳浩然", "Ng Ka Chun 吳家俊", "Kwok Tsz Yan 郭芷欣"],
+          crew: ["Alex Chan 陳浩然", "Ryan Ng 吳家俊"],
           count: 2,
           notes: "Wan Chai Sports Ground · Full-day trackside photo & finish-line highlight coverage",
           icon: "🏆",
@@ -442,7 +470,7 @@
           : "bg-slate-900 text-white border-slate-700";
       const dotColor = variant === "error" ? "bg-rose-400" : "bg-emerald-400";
 
-      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium shadow-lg border ${palette} animate-fade-up`;
+      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm font-medium shadow-lg border ${palette} animate-fade-up`;
       el.innerHTML = `
         <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>
         <span>${escapeHTML(message)}</span>
@@ -509,7 +537,7 @@
         renderStudentDropdown();
         renderMissionCards();
         if (state.calendar.isOpen) renderMiniCalendar();
-        if (notify) showToast("Refreshed Demo Data");
+        if (notify) showToast("Refreshed Demo Mode data");
         return;
       }
 
@@ -575,17 +603,17 @@
       const text = document.getElementById("status-text");
 
       if (mode === "live") {
-        pill.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
+        pill.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0";
         dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500";
         text.textContent = "Live Sheet";
       } else if (mode === "error") {
-        pill.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200";
+        pill.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 shrink-0";
         dot.className = "w-1.5 h-1.5 rounded-full bg-rose-500";
         text.textContent = "Sync Error";
       } else {
-        pill.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/80";
+        pill.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/80 shrink-0";
         dot.className = "w-1.5 h-1.5 rounded-full bg-amber-500";
-        text.textContent = "Demo Data";
+        text.textContent = "Demo Mode";
       }
     }
 
@@ -595,7 +623,7 @@
       const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       el.textContent = state.isLiveMode
         ? `Live Sheet synced at ${timeStr}`
-        : `Demo Preview · ${timeStr}`;
+        : `Demo Mode · ${timeStr}`;
     }
 
     // =========================================================================
@@ -657,9 +685,9 @@
       map.forEach(({ id, mode }) => {
         const btn = document.getElementById(id);
         if (state.filters.dateMode === mode) {
-          btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-2xs cursor-pointer";
+          btn.className = "min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-2xs cursor-pointer flex items-center justify-center";
         } else {
-          btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer";
+          btn.className = "min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer flex items-center justify-center";
         }
       });
 
@@ -669,13 +697,12 @@
       const clearDateBtn = document.getElementById("btn-cal-clear-date");
 
       if (state.filters.dateMode === "SPECIFIC" && state.filters.specificDate) {
-        calBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white border border-indigo-600 shadow-2xs transition-colors cursor-pointer";
-        calBtn.querySelector("svg, i")?.classList.remove("text-indigo-600");
-        calLabel.textContent = formatCompactDateBadge(state.filters.specificDate);
+        calBtn.className = "w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white border border-indigo-600 shadow-2xs transition-colors cursor-pointer";
+        calBtn.innerHTML = `<i data-lucide="calendar" class="w-4 h-4 text-white shrink-0"></i><span id="label-calendar-btn">${escapeHTML(formatCompactDateBadge(state.filters.specificDate))}</span>`;
         if (clearDateBtn) clearDateBtn.classList.remove("hidden");
       } else {
-        calBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer";
-        calLabel.textContent = "Calendar";
+        calBtn.className = "w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer";
+        calBtn.innerHTML = `<i data-lucide="calendar" class="w-4 h-4 text-indigo-600 shrink-0"></i><span id="label-calendar-btn">Calendar</span>`;
         if (clearDateBtn) clearDateBtn.classList.add("hidden");
       }
       refreshLucideIcons();
@@ -692,7 +719,7 @@
     }
 
     // =========================================================================
-    // MINI CALENDAR POPUP WITH MISSION DOTS
+    // RESPONSIVE MINI CALENDAR MODAL / POPUP WITH MISSION DOTS
     // =========================================================================
     function toggleCalendarPopup(event) {
       if (event) event.stopPropagation();
@@ -704,7 +731,7 @@
     }
 
     function openCalendarPopup() {
-      const popover = document.getElementById("mini-calendar-popover");
+      const backdrop = document.getElementById("mini-calendar-backdrop");
       const triggerBtn = document.getElementById("btn-open-calendar");
 
       // Focus the calendar view on the active selected date if one is chosen
@@ -719,17 +746,26 @@
       }
 
       state.calendar.isOpen = true;
-      popover.classList.remove("hidden");
+      backdrop.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
       triggerBtn.setAttribute("aria-expanded", "true");
       renderMiniCalendar();
+      refreshLucideIcons();
     }
 
     function closeCalendarPopup() {
-      const popover = document.getElementById("mini-calendar-popover");
+      const backdrop = document.getElementById("mini-calendar-backdrop");
       const triggerBtn = document.getElementById("btn-open-calendar");
       state.calendar.isOpen = false;
-      popover.classList.add("hidden");
+      backdrop.classList.add("hidden");
+      document.body.style.overflow = "";
       triggerBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function handleCalendarBackdropClick(event) {
+      if (event.target && event.target.id === "mini-calendar-backdrop") {
+        closeCalendarPopup();
+      }
     }
 
     function changeCalendarMonth(delta) {
@@ -755,7 +791,7 @@
     }
 
     function selectCalendarDate(isoDate) {
-      // Clicking the already-selected specific date toggles/clears the date filter
+      // Tapping an already-selected date clears the specific date filter
       if (state.filters.dateMode === "SPECIFIC" && state.filters.specificDate === isoDate) {
         clearCalendarDateFilter();
         return;
@@ -808,12 +844,11 @@
         year: "numeric",
       });
 
-      // Update subtle legend to reflect whether dots are filtered to a specific student
       if (state.filters.studentName !== "ALL") {
         const stu = getStudentByName(state.filters.studentName);
-        legendText.textContent = stu ? `${stu.name}'s shoot` : "Assigned shoot";
+        legendText.textContent = stu ? `Dot = ${stu.name}'s shoot` : "Dot = Assigned shoot";
       } else {
-        legendText.textContent = "Photo/Video Mission";
+        legendText.textContent = "Dot = Photo/Video Mission";
       }
 
       const missionDates = getMissionDatesSetForCalendar();
@@ -829,10 +864,10 @@
 
       // Leading empty cells before the 1st of the month
       for (let i = 0; i < firstDayWeekday; i++) {
-        cellsHTML += `<div class="h-9"></div>`;
+        cellsHTML += `<div class="h-11"></div>`;
       }
 
-      // Day cells (1..daysInMonth)
+      // Day cells (1..daysInMonth) with 44px thumb-friendly tap targets
       for (let day = 1; day <= daysInMonth; day++) {
         const mm = String(month + 1).padStart(2, "0");
         const dd = String(day).padStart(2, "0");
@@ -843,15 +878,15 @@
         const hasMission = missionDates.has(iso);
 
         let btnClasses =
-          "relative h-9 w-full rounded-xl flex flex-col items-center justify-center text-xs transition-all cursor-pointer select-none ";
+          "relative h-11 min-h-[44px] w-full rounded-xl flex flex-col items-center justify-center text-sm transition-all cursor-pointer select-none ";
         if (isSelected) {
           btnClasses += "bg-indigo-600 text-white font-bold shadow-2xs";
         } else if (isToday) {
-          btnClasses += "ring-1.5 ring-indigo-500 bg-indigo-50/60 text-indigo-800 font-bold hover:bg-indigo-100/70";
+          btnClasses += "ring-1.5 ring-indigo-500 bg-indigo-50/70 text-indigo-800 font-bold hover:bg-indigo-100/80";
         } else if (hasMission) {
-          btnClasses += "text-slate-900 font-semibold hover:bg-indigo-50";
+          btnClasses += "text-slate-900 font-semibold hover:bg-indigo-50 active:bg-indigo-100";
         } else {
-          btnClasses += "text-slate-600 font-medium hover:bg-slate-100";
+          btnClasses += "text-slate-600 font-medium hover:bg-slate-100 active:bg-slate-200/70";
         }
 
         const dotClasses = isSelected
@@ -877,15 +912,6 @@
 
       grid.innerHTML = cellsHTML;
     }
-
-    // Close calendar popover when clicking outside or pressing Escape
-    document.addEventListener("click", (e) => {
-      if (!state.calendar.isOpen) return;
-      const anchor = document.getElementById("calendar-popover-anchor");
-      if (anchor && !anchor.contains(e.target)) {
-        closeCalendarPopup();
-      }
-    });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && state.calendar.isOpen) {
@@ -918,7 +944,7 @@
         workloadPill.classList.remove("hidden");
         workloadPill.innerHTML = `
           <span>${escapeHTML(displayName)}</span>
-          <span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[11px]">Total Count: ${totalSessions}</span>
+          <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs">Total Count: ${totalSessions}</span>
         `;
       } else {
         workloadPill.classList.add("hidden");
@@ -954,23 +980,25 @@
 
       if (visibleMissions.length === 0) {
         container.innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-2xl p-10 text-center shadow-sm">
+          <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 text-center shadow-sm">
             <div class="w-12 h-12 rounded-2xl bg-slate-100 text-2xl flex items-center justify-center mx-auto mb-3">
               📅
             </div>
-            <h3 class="text-base font-bold text-slate-900 mb-1">No missions match your filter</h3>
-            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mb-4">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1">No missions match your filter</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto mb-5">
               Try clearing your student or date filter to view all CampusTV assignments.
             </p>
             ${
               hasActiveFilters
-                ? `<button type="button" onclick="resetAllFilters()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors cursor-pointer">
-                    Reset Filters
+                ? `<button type="button" onclick="resetAllFilters()" class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition-colors cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Reset Filters</span>
                   </button>`
                 : ""
             }
           </div>
         `;
+        refreshLucideIcons();
         return;
       }
 
@@ -981,19 +1009,19 @@
           const sessionCount = Number(m.count) || 1;
 
           let cardFrameClass = "border-slate-200 border-l-4 border-l-indigo-500";
-          let statusBadgeHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-indigo-50 text-indigo-700 border border-indigo-200/80">Upcoming</span>`;
+          let statusBadgeHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-indigo-50 text-indigo-700 border border-indigo-200/80">Upcoming</span>`;
 
           if (isToday && !isCompleted) {
             cardFrameClass = "border-indigo-200 border-l-4 border-l-indigo-600 ring-1 ring-indigo-500/10";
-            statusBadgeHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-indigo-600 text-white shadow-2xs">Today · Upcoming</span>`;
+            statusBadgeHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-indigo-600 text-white shadow-2xs">Today</span>`;
           } else if (isCompleted) {
-            cardFrameClass = "border-slate-200/90 border-l-4 border-l-slate-300 opacity-80";
-            statusBadgeHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-slate-100 text-slate-600 border border-slate-200">Completed</span>`;
+            cardFrameClass = "border-slate-200/90 border-l-4 border-l-slate-300 opacity-85";
+            statusBadgeHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-slate-100 text-slate-600 border border-slate-200">Completed</span>`;
           }
 
           const countBadgeHTML =
             sessionCount > 1
-              ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] border bg-emerald-50 text-emerald-700 border-emerald-200/80 font-semibold">Count: ${sessionCount}</span>`
+              ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs border bg-emerald-50 text-emerald-700 border-emerald-200/80 font-semibold">Count: ${sessionCount}</span>`
               : "";
 
           // Crew Pills formatted as "班別 · 姓名"
@@ -1014,7 +1042,7 @@
                       : "bg-slate-50 text-slate-700 border-slate-200/90 font-medium";
 
                     return `
-                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border ${pillStyle}">
+                      <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs sm:text-sm border ${pillStyle}">
                         ${
                           classLabel
                             ? `<span class="${isSelectedStudent ? "text-indigo-200" : "text-slate-400"} font-semibold">${escapeHTML(classLabel)} ·</span>`
@@ -1025,51 +1053,57 @@
                     `;
                   })
                   .join("")
-              : `<span class="text-xs italic text-slate-400">No crew assigned yet</span>`;
+              : `<span class="text-xs sm:text-sm italic text-slate-400">No crew assigned yet</span>`;
 
           return `
-            <article class="bg-white border ${cardFrameClass} rounded-2xl p-4 sm:p-5 shadow-sm transition-all">
-              <div class="flex items-start gap-3.5 sm:gap-4">
-                <!-- Left: Large Mission Emoji Icon in Soft Rounded Tile -->
-                <div
-                  class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-2xl sm:text-3xl shrink-0 select-none"
-                  aria-hidden="true"
-                >
-                  ${escapeHTML(m.icon || "🎬")}
+            <article class="bg-white border ${cardFrameClass} rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between transition-all">
+              <div>
+                <!-- Card Top Row: Emoji Badge + Date & Status Pills -->
+                <div class="flex items-start gap-3 sm:gap-3.5 mb-3">
+                  <div
+                    class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-2xl shrink-0 select-none"
+                    aria-hidden="true"
+                  >
+                    ${escapeHTML(m.icon || "🎬")}
+                  </div>
+
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                      ${statusBadgeHTML}
+                      ${countBadgeHTML}
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-700">
+                      <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                      <span>${escapeHTML(formatReadableDate(m.date))}</span>
+                    </div>
+                  </div>
                 </div>
 
-                <!-- Right: Scannable Mission Body -->
-                <div class="flex-1 min-w-0">
-                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                    ${statusBadgeHTML}
-                    <span class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-slate-700">
-                      <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
-                      ${escapeHTML(formatReadableDate(m.date))}
-                    </span>
-                    ${countBadgeHTML}
-                  </div>
+                <!-- Event Title -->
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-2.5">
+                  ${escapeHTML(m.title)}
+                </h2>
 
-                  <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-2">
-                    ${escapeHTML(m.title)}
-                  </h2>
+                <!-- Remarks Callout Box -->
+                ${
+                  m.notes
+                    ? `
+                    <div class="mb-3.5 bg-slate-50 border border-slate-200/70 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-600 flex items-start gap-2">
+                      <i data-lucide="info" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i>
+                      <span class="break-words">${escapeHTML(m.notes)}</span>
+                    </div>
+                  `
+                    : ""
+                }
+              </div>
 
-                  ${
-                    m.notes
-                      ? `
-                      <div class="mb-3 bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-600 flex items-start gap-2">
-                        <i data-lucide="info" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i>
-                        <span>${escapeHTML(m.notes)}</span>
-                      </div>
-                    `
-                      : ""
-                  }
-
-                  <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
-                      Crew (${crewList.length}):
-                    </span>
-                    ${crewPillsHTML}
-                  </div>
+              <!-- Crew Section -->
+              <div class="pt-3 border-t border-slate-100">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                  Assigned Crew (${crewList.length})
+                </span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${crewPillsHTML}
                 </div>
               </div>
             </article>
